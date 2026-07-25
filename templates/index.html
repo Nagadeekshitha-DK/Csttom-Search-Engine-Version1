@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Retro Search Engine</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>RETRO SEARCH ENGINE</h1>
+
+        <p>Search Indexed Websites</p>
+
+
+        <form action="/search" method="POST">
+
+            <input type="text"
+                name="keyword"
+                placeholder="Search here..."
+                required>
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+
+        {% if keyword %}
+
+        <h2>
+            Search Results for "{{keyword}}"
+        </h2>
+
+        {% endif %}
+
+
+        {% if results %}
+
+            {% for row in results %}
+
+            <div class="result-card">
+
+                <!-- Website Title -->
+                <h3>
+                    {{row[2]}}
+                </h3>
+
+
+                <!-- Website URL -->
+                <a href="{{row[1]}}" target="_blank">
+
+                    {{row[1]}}
+
+                </a>
+
+
+                <!-- Website Content Preview -->
+                <p>
+
+                    {{row[3][:250]}}.....
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+
+        {% elif keyword %}
+
+        <h3>
+            No Results Found.
+        </h3>
+
+        {% endif %}
+
+
+    </div>
+
+</body>
+
+</html>
