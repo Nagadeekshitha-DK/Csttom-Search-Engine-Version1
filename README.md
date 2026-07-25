@@ -1,39 +1,33 @@
-# 🔍 Retro Search Engine (Version 1)
+# 🔍 Retro Search Engine
 
-A simple search engine built using Python, Flask, MySQL, BeautifulSoup, HTML, and CSS. This project crawls websites, stores their content in a MySQL database, and allows users to search indexed content through a web interface.
-# chaeck out the project: http://127.0.0.1:5000/
----
+A custom search engine version 2.0 built using **Python**, **Flask**, and **MySQL** that crawls websites, indexes their content, and allows users to search through indexed pages using a keyword-based ranking algorithm.
+# check out the website: http://127.0.0.1:5000
+## Features
 
-## 🚀 Features
+- Crawl and index websites
+- Store indexed pages in MySQL
+- Clean and preprocess webpage text
+- Remove unnecessary characters and stop words
+- Calculate word frequency
+- Rank search results by keyword frequency
+- Fast search using Flask
+- Search statistics (result count and search time)
+- Responsive user interface
 
-- Website Crawling
-- Multiple Website Indexing
-- MySQL Database Integration
-- Duplicate URL Detection
-- Keyword-Based Search
-- Flask Backend
-- Responsive HTML & CSS Frontend
-- Clickable Search Results
-- No Results Handling
+## Technologies Used
 
----
-
-## 🛠️ Tech Stack
-
-- Python
+- Python 3
 - Flask
 - MySQL
-- BeautifulSoup4
+- BeautifulSoup
 - Requests
-- HTML5
-- CSS3
+- HTML
+- CSS
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```
-Custom-Search-Engine
+Retro-Search-Engine/
 │
 ├── backend/
 │   ├── app.py
@@ -44,52 +38,80 @@ Custom-Search-Engine
 │   └── text_processor.py
 │
 ├── database/
-│   ├── database_connection.py
-│   └── schema.sql
-│
-├── templates/
-│   └── index.html
+│   └── database_connection.py
 │
 ├── static/
 │   └── style.css
 │
+├── templates/
+│   └── index.html
+│
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
----
+## Installation
 
-## ⚙️ Installation
-
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/Retro-Search-Engine.git
+git clone https://github.com/your-username/retro-search-engine.git
 ```
 
-### Install dependencies
+### 2. Open the project
+
+```bash
+cd retro-search-engine
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the virtual environment
+
+Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Configure MySQL
+### 6. Configure MySQL
 
-1. Create the database
+Create a database named:
 
-```sql
-CREATE DATABASE retro_search_engine;
+```
+retro_search_engine
 ```
 
-2. Run the SQL script from `schema.sql`.
+Update your MySQL username and password inside:
 
-### Crawl Websites
+```
+database/database_connection.py
+```
+
+### 7. Crawl websites
 
 ```bash
 python crawler/crawler.py
 ```
 
-### Run the Flask Application
+### 8. Start the Flask application
 
 ```bash
 python backend/app.py
@@ -101,51 +123,15 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
----
+## Future Enhancements
 
-## 📸 Screenshots
-
-Add screenshots here.
-
-Example:
-
-- Home Page
-- Search Results
-- No Results Found
-
----
-
-## 📌 Version 1 Completed
-
-### Completed Modules
-
-- MySQL Connection
-- Database Design
-- Website Crawler
-- Multiple Website Crawling
-- Duplicate URL Checking
-- Search Functionality
-- Flask Backend
-- HTML & CSS Frontend
-- Search Result Display
-- End-to-End Testing
-
----
-
-## 🔮 Future Enhancements
-
-- Search Ranking Algorithm
-- TF-IDF Based Ranking
-- Stop Word Removal
-- Stemming
+- Automatic link crawling
+- Multi-keyword search
+- TF-IDF / BM25 ranking
 - Pagination
-- Advanced Text Processing
-- Snippet Generation
-- Search History
-- Admin Dashboard
+- Search history
+- Advanced filtering
 
----
+## Author
 
-## 👩‍💻 Author
-
-**Nagadeekshitha D K**
+**NagaDeekshitha D K**
