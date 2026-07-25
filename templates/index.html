@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Retro Search Engine</title>
 
     <link rel="stylesheet"
-        href="{{ url_for('static',filename='style.css') }}">
+        href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
@@ -14,30 +17,50 @@
 
     <div class="container">
 
-        <h1>RETRO SEARCH ENGINE</h1>
+        <h1>🔍 RETRO SEARCH ENGINE</h1>
 
-        <p>Search Indexed Websites</p>
-
+        <p class="subtitle">
+            Search Indexed Websites
+        </p>
 
         <form action="/search" method="POST">
 
-            <input type="text"
+            <input
+                type="text"
                 name="keyword"
-                placeholder="Search here..."
+                placeholder="Search websites..."
+                value="{{ keyword if keyword else '' }}"
                 required>
 
             <button type="submit">
+
                 Search
+
             </button>
 
         </form>
 
-
         {% if keyword %}
 
-        <h2>
-            Search Results for "{{keyword}}"
-        </h2>
+        <div class="search-header">
+
+            <h2>
+                Search Results for
+                "<span>{{ keyword }}</span>"
+            </h2>
+
+            <p class="search-info">
+
+                About
+                <strong>{{ result_count }}</strong>
+                result(s) found in
+
+                <strong>{{ search_time }}</strong>
+                seconds
+
+            </p>
+
+        </div>
 
         {% endif %}
 
@@ -48,24 +71,23 @@
 
             <div class="result-card">
 
-                <!-- Website Title -->
                 <h3>
-                    {{row[2]}}
+
+                    {{ row[2] }}
+
                 </h3>
 
+                <a
+                    href="{{ row[1] }}"
+                    target="_blank">
 
-                <!-- Website URL -->
-                <a href="{{row[1]}}" target="_blank">
-
-                    {{row[1]}}
+                    {{ row[1] }}
 
                 </a>
 
-
-                <!-- Website Content Preview -->
                 <p>
 
-                    {{row[3][:250]}}.....
+                    {{ row[3][:350] }}...
 
                 </p>
 
@@ -73,17 +95,51 @@
 
             {% endfor %}
 
-
         {% elif keyword %}
 
-        <h3>
-            No Results Found.
-        </h3>
+        <div class="no-results">
+
+            <h2>
+
+                No Results Found
+
+            </h2>
+
+            <p>
+
+                No pages matched
+
+                <strong>"{{ keyword }}"</strong>
+
+            </p>
+
+            <h3>
+
+                Suggestions
+
+            </h3>
+
+            <ul>
+
+                <li>Check your spelling.</li>
+
+                <li>Try another keyword.</li>
+
+                <li>Crawl more websites.</li>
+
+            </ul>
+
+        </div>
 
         {% endif %}
 
-
     </div>
+
+    <footer>
+
+        Version 2 • Custom Search Engine • Flask + MySQL
+
+    </footer>
 
 </body>
 

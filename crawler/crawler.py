@@ -16,8 +16,12 @@ sys.path.append(
 # Import database functions
 from database.database_connection import (
     insert_document,
+    update_document,
     check_url_exists
 )
+
+# Import text processing functions
+from text_processor import clean_text, word_frequency
 
 
 # Crawl Website
@@ -25,13 +29,6 @@ def crawl_website(url):
 
     print("\n--------------------------------")
     print("URL :", url)
-
-    # Check whether URL already exists
-    if check_url_exists(url):
-
-        print("Document already Indexed!")
-        print("--------------------------------")
-        return
 
     try:
         response = requests.get(url, timeout=10)
@@ -46,23 +43,47 @@ def crawl_website(url):
             )
 
             # Extract title
-            title = soup.title.text
+            title = soup.title.text.strip()
 
-            # Extract content
-            content = soup.get_text(
+            # Extract raw content
+            raw_content = soup.get_text(
                 separator=" ",
                 strip=True
             )
 
-            # Store in MySQL
-            insert_document(
-                url,
-                title,
-                content,
-                "Indexed"
-            )
+            # Clean the extracted content
+            content = clean_text(raw_content)
 
-            print("Indexed Successfully!")
+            # Calculate word frequency
+            frequency = word_frequency(content)
+
+            print("\nTop 10 Word Frequencies")
+
+            for word, count in frequency.most_common(10):
+                print(f"{word} : {count}")
+
+            # Check whether URL already exists
+            if check_url_exists(url):
+
+                update_document(
+                    url,
+                    title,
+                    content,
+                    "Updated"
+                )
+
+                print("Website Re-indexed Successfully!")
+
+            else:
+
+                insert_document(
+                    url,
+                    title,
+                    content,
+                    "Indexed"
+                )
+
+                print("Website Indexed Successfully!")
 
         else:
 

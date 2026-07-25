@@ -38,6 +38,39 @@ def insert_document(url, title, content, status):
     connection.close()
 
 
+# Update existing document
+def update_document(url, title, content, status):
+
+    connection = connect_database()
+
+    cursor = connection.cursor()
+
+    query = """
+    UPDATE documents
+    SET
+        title = %s,
+        content = %s,
+        status = %s
+    WHERE url = %s
+    """
+
+    values = (
+        title,
+        content,
+        status,
+        url
+    )
+
+    cursor.execute(query, values)
+
+    connection.commit()
+
+    print("Data Updated Successfully!")
+
+    cursor.close()
+    connection.close()
+
+
 # Retrieve all documents
 def retrieve_documents():
 
@@ -62,11 +95,11 @@ def retrieve_documents():
 
 
 # Check whether URL already exists
+# Check whether URL already exists
 def check_url_exists(url):
 
     connection = connect_database()
 
-    # IMPORTANT
     cursor = connection.cursor(buffered=True)
 
     query = """

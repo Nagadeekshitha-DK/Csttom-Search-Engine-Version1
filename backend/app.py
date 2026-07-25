@@ -18,7 +18,6 @@ sys.path.append(
     )
 )
 
-
 from backend.search import search_document
 
 
@@ -58,16 +57,19 @@ def home():
 @app.route("/search", methods=["POST"])
 def search():
 
-    keyword = request.form["keyword"]
+    keyword = request.form["keyword"].strip()
 
-    results = search_document(
+    # Get search results and search time
+    results, search_time = search_document(
         keyword
     )
 
     return render_template(
         "index.html",
         results=results,
-        keyword=keyword
+        keyword=keyword,
+        search_time=search_time,
+        result_count=len(results)
     )
 
 
